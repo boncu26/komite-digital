@@ -1,1486 +1,1253 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0f172a">
-    <title>SMART SCHOOL FINANCE | ges-sco.com - Komite SMA Negeri 1 Mendo Barat</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiKom-Ortu SMANBAR - Komunikasi Orang Tua & Sekolah | SMA Negeri 1 Mendo Barat</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#090e1a',
-                            900: '#0f172a',
-                            800: '#1e293b',
-                            700: '#334155',
-                        },
-                        gold: {
-                            400: '#f5c542',
-                            500: '#d4af37',
-                            600: '#b89422',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <style>
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
 
-        /* Navigation Active State */
-        .nav-item.active {
-            background: linear-gradient(90deg, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.04) 100%);
-            border-left: 4px solid #d4af37;
-            color: #f5c542;
-        }
-        .nav-item {
-            border-left: 4px solid transparent;
-        }
+    .shell {
+      display: flex;
+      min-height: 100vh;
+    }
 
-        /* Print Styles for Official Financial Report & Receipt */
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            #print-target, #print-target * {
-                visibility: visible;
-            }
-            #print-target {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                background: white !important;
-                color: black !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                box-shadow: none !important;
-                border: none !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            @page {
-                size: A4 portrait;
-                margin: 12mm;
-            }
-            table {
-                border-collapse: collapse !important;
-                width: 100% !important;
-            }
-            th, td {
-                border: 1px solid #000 !important;
-                padding: 5px 7px !important;
-                font-size: 10.5px !important;
-            }
-            th {
-                background-color: #f1f5f9 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-        }
-    </style>
+    /* Sidebar */
+    .sidebar {
+      width: 272px;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand {
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fbbf24;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+      padding: 10px 10px 6px;
+      font-weight: 700;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 3px;
+      transition: 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: var(--gold);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    /* Main */
+    .main {
+      margin-left: 272px;
+      flex: 1;
+      padding: 22px 26px 52px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    }
+
+    .topbar h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .topbar p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input, textarea {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid rgba(217, 119, 6, 0.25);
+      border-color: var(--gold);
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-2); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #b45309; }
+    .btn-outline { background: #fff; color: var(--text); border-color: #cbd5e1; }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: var(--bad); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--gold);
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 24px; font-weight: 800; color: var(--navy); margin: 3px 0; }
+    .stat-sub { font-size: 11.5px; color: var(--muted); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title { font-size: 16px; font-weight: 700; color: var(--navy); }
+    .panel-desc { font-size: 12.5px; color: var(--muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafafa; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad); }
+    .badge-info { background: var(--info-bg); color: var(--info); }
+
+    .feed-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .feed-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .feed-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .feed-body {
+      font-size: 13.5px;
+      color: #334155;
+      white-space: pre-line;
+    }
+
+    /* Chat */
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 14px;
+      max-height: 410px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      max-width: 78%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.05);
+    }
+
+    .msg.wali {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .msg.ortu {
+      align-self: flex-end;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .msg-meta {
+      font-size: 11px;
+      opacity: 0.75;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.25s ease;
+      z-index: 99;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-btn { display: none; }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.2s ease; }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; padding: 16px; }
+      .mobile-btn { display: inline-flex; }
+      .msg { max-width: 92%; }
+    }
+
+    @media print {
+      .sidebar, .topbar, .btn, .toast, .no-print { display: none !important; }
+      .main { margin-left: 0 !important; padding: 0 !important; }
+      .panel { border: none !important; box-shadow: none !important; }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-tag">SINERGI SEKOLAH & KELUARGA</div>
+        <h1>SiKom-Ortu SMANBAR</h1>
+        <p>SMA Negeri 1 Mendo Barat</p>
+      </div>
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed top-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none no-print"></div>
+      <div class="nav-label">Ringkasan & Siswa</div>
+      <button class="nav-btn active" data-tab="ringkasan">🏠 Ringkasan & Perkembangan</button>
+      <button class="nav-btn" data-tab="absensi">🔔 Notifikasi Absensi</button>
 
-    <!-- Mobile Sidebar Backdrop -->
-    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-40 hidden lg:hidden no-print"></div>
+      <div class="nav-label">Informasi Sekolah</div>
+      <button class="nav-btn" data-tab="kegiatan">📅 Informasi Kegiatan Sekolah</button>
+      <button class="nav-btn" data-tab="pengumuman">📢 Pengumuman Penting</button>
 
-    <div class="flex min-h-screen">
-        <!-- Sidebar Navigation -->
-        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-navy-900 text-slate-200 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl no-print">
-            <!-- Brand Header -->
-            <div class="p-5 border-b border-slate-700/60 bg-navy-950/60">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-extrabold text-lg shadow-lg shadow-gold-500/20 shrink-0">
-                        <i class="fa-solid fa-coins"></i>
-                    </div>
-                    <div class="overflow-hidden">
-                        <h1 class="font-extrabold text-white text-sm leading-tight tracking-wide truncate">SMART SCHOOL <span class="text-gold-400">FINANCE</span></h1>
-                        <p class="text-[11px] text-slate-400 truncate mt-0.5">ges-sco.com • Komite SMAN 1 MB</p>
-                    </div>
-                </div>
-                <div class="mt-3 px-2.5 py-1.5 rounded-lg bg-navy-800/90 border border-gold-500/30 text-[10px] font-semibold text-gold-400 flex items-center justify-center gap-1.5 tracking-wide">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Transparan • Akuntabel • Terstruktur</span>
-                </div>
-            </div>
+      <div class="nav-label">Interaksi & Data</div>
+      <button class="nav-btn" data-tab="komunikasi">💬 Wali Kelas & Orang Tua</button>
+      <button class="nav-btn" data-tab="kelola">⚙️ Kelola Data & Backup</button>
 
-            <!-- Menu Links -->
-            <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-1">
-                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition-all text-left">
-                    <i class="fa-solid fa-chart-line w-5 text-center"></i>
-                    <span>Dashboard Eksekutif</span>
-                </button>
+      <div class="sidebar-foot">
+        <div>Data tersimpan otomatis di perangkat (<code>localStorage</code>).</div>
+        <div style="margin-top:4px;color:#fbbf24;">SMA Negeri 1 Mendo Barat • TA 2026/2027</div>
+      </div>
+    </aside>
 
-                <div class="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Keuangan Komite</div>
-                <button onclick="switchTab('bku')" id="nav-bku" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition-all text-left">
-                    <i class="fa-solid fa-book w-5 text-center"></i>
-                    <span>Buku Kas Umum (BKU)</span>
-                </button>
-                <button onclick="switchTab('rab')" id="nav-rab" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition-all text-left">
-                    <i class="fa-solid fa-scale-balanced w-5 text-center"></i>
-                    <span>Pos Anggaran (RAB)</span>
-                </button>
-
-                <div class="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Pelaporan &amp; Sistem</div>
-                <button onclick="switchTab('laporan')" id="nav-laporan" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition-all text-left">
-                    <i class="fa-solid fa-print w-5 text-center"></i>
-                    <span>Pusat Laporan &amp; Ekspor</span>
-                </button>
-                <button onclick="switchTab('pengaturan')" id="nav-pengaturan" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition-all text-left">
-                    <i class="fa-solid fa-gear w-5 text-center"></i>
-                    <span>Pengaturan Profil</span>
-                </button>
-            </nav>
-
-            <!-- Sidebar Footer -->
-            <div class="p-4 border-t border-slate-700/60 bg-navy-950/50 text-xs text-slate-400">
-                <div class="flex items-center justify-between mb-1">
-                    <span class="font-semibold text-slate-200">Penyimpanan Lokal</span>
-                    <span class="inline-flex items-center gap-1 text-emerald-400 text-[11px]"><i class="fa-solid fa-circle text-[7px]"></i> Sinkron</span>
-                </div>
-                <p id="sidebar-school-address" class="text-[10.5px] leading-relaxed">Jl. Pahlawan XII, Petaling Banjar, Kec. Mendo Barat, Kab. Bangka</p>
-            </div>
-        </aside>
-
-        <!-- Main Content Area -->
-        <div class="flex-1 flex flex-col min-w-0">
-            <!-- Top Header Bar -->
-            <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 no-print">
-                <div class="flex items-center gap-3">
-                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-navy-900 hover:bg-slate-100 transition">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                    <div>
-                        <h2 id="page-title" class="text-lg sm:text-xl font-bold text-navy-900 leading-tight">Dashboard Eksekutif</h2>
-                        <p id="page-subtitle" class="text-xs text-slate-500 hidden sm:block">Ringkasan arus kas, saldo komite, dan transparansi anggaran real-time</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
-                        <i class="fa-regular fa-calendar text-gold-600"></i>
-                        <span id="header-ta-badge">TA 2026/2027</span>
-                    </div>
-                    <button onclick="openTransactionModal()" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-bold flex items-center gap-2 shadow-sm transition">
-                        <i class="fa-solid fa-plus"></i>
-                        <span class="hidden sm:inline">Catat Transaksi</span>
-                    </button>
-                </div>
-            </header>
-
-            <!-- Dynamic Content Sections -->
-            <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
-
-                <!-- 1. DASHBOARD EKSEKUTIF -->
-                <section id="tab-dashboard" class="space-y-6">
-                    <!-- Welcome Hero Banner -->
-                    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 text-white p-6 shadow-lg border border-gold-500/20">
-                        <div class="absolute right-0 top-0 -mt-10 -mr-10 w-64 h-64 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
-                        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div>
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-semibold mb-2 border border-gold-500/30">
-                                    <i class="fa-solid fa-globe"></i> ges-sco.com • Digitalisasi Keuangan Komite
-                                </span>
-                                <h3 id="hero-school-name" class="text-xl sm:text-2xl font-extrabold tracking-tight">Komite SMA Negeri 1 Mendo Barat</h3>
-                                <p class="text-sm text-slate-300 mt-1 max-w-2xl">Platform pencatatan dan pelaporan keuangan komite sekolah yang transparan, akuntabel, dan siap diaudit kapan saja.</p>
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <button onclick="openTransactionModal()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm shadow-lg shadow-gold-500/25 transition flex items-center gap-2">
-                                    <i class="fa-solid fa-circle-plus"></i> Tambah Transaksi
-                                </button>
-                                <button onclick="switchTab('laporan')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition flex items-center gap-2">
-                                    <i class="fa-solid fa-file-pdf"></i> Cetak Laporan
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 4 KPI Stat Cards -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                        <!-- Total Pemasukan -->
-                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Pemasukan</p>
-                                    <h4 id="stat-pemasukan" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">Rp 0</h4>
-                                </div>
-                                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-arrow-trend-up"></i>
-                                </div>
-                            </div>
-                            <p class="text-[11px] text-slate-400 mt-3 flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-500"></i> Terverifikasi pada Buku Kas Umum</p>
-                        </div>
-
-                        <!-- Total Pengeluaran -->
-                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Pengeluaran</p>
-                                    <h4 id="stat-pengeluaran" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">Rp 0</h4>
-                                </div>
-                                <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-arrow-trend-down"></i>
-                                </div>
-                            </div>
-                            <p class="text-[11px] text-slate-400 mt-3 flex items-center gap-1"><i class="fa-solid fa-receipt text-rose-400"></i> Sesuai pos anggaran &amp; kwitansi</p>
-                        </div>
-
-                        <!-- Saldo Kas Komite -->
-                        <div class="bg-navy-900 rounded-2xl p-5 border border-gold-500/30 shadow-md text-white">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <p class="text-xs font-semibold text-gold-400 uppercase tracking-wider">Saldo Kas Komite</p>
-                                    <h4 id="stat-saldo" class="text-xl sm:text-2xl font-extrabold text-white mt-1">Rp 0</h4>
-                                </div>
-                                <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center text-lg border border-gold-500/30">
-                                    <i class="fa-solid fa-wallet"></i>
-                                </div>
-                            </div>
-                            <p class="text-[11px] text-slate-300 mt-3 flex items-center gap-1"><i class="fa-solid fa-lock text-gold-400"></i> Posisi kas bersih saat ini</p>
-                        </div>
-
-                        <!-- Total Transaksi -->
-                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Transaksi</p>
-                                    <h4 id="stat-total-tx" class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">0</h4>
-                                </div>
-                                <div class="w-11 h-11 rounded-xl bg-slate-100 text-navy-900 flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-list-ol"></i>
-                                </div>
-                            </div>
-                            <p class="text-[11px] text-slate-400 mt-3 flex items-center gap-1"><i class="fa-solid fa-clock-rotate-left text-slate-400"></i> Tercatat kronologis</p>
-                        </div>
-                    </div>
-
-                    <!-- Interactive Charts Grid -->
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-                            <div class="flex items-center justify-between mb-4">
-                                <div>
-                                    <h4 class="font-bold text-navy-900">Arus Kas Bulanan</h4>
-                                    <p class="text-xs text-slate-500">Perbandingan Pemasukan vs Pengeluaran</p>
-                                </div>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-navy-900">Grafik Batang</span>
-                            </div>
-                            <div class="h-64 w-full">
-                                <canvas id="monthlyChart"></canvas>
-                            </div>
-                        </div>
-
-                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col">
-                            <div class="mb-4">
-                                <h4 class="font-bold text-navy-900">Komposisi Pengeluaran</h4>
-                                <p class="text-xs text-slate-500">Distribusi berdasarkan kategori RAB</p>
-                            </div>
-                            <div class="h-56 w-full flex-1 flex items-center justify-center">
-                                <canvas id="expensePieChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Recent Transactions & Transparency Status -->
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-                            <div class="flex items-center justify-between mb-4">
-                                <h4 class="font-bold text-navy-900 flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-gold-600"></i> 5 Transaksi Terakhir</h4>
-                                <button onclick="switchTab('bku')" class="text-xs font-semibold text-navy-900 hover:text-gold-600">Buka BKU &rarr;</button>
-                            </div>
-                            <div id="dash-recent-tx" class="space-y-2.5"></div>
-                        </div>
-
-                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-                            <div>
-                                <h4 class="font-bold text-navy-900 flex items-center gap-2 mb-3"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Status Transparansi Kas</h4>
-                                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-900">
-                                    <div class="flex items-center gap-2 font-bold text-sm">
-                                        <i class="fa-solid fa-circle-check text-emerald-600"></i> Buku Kas Seimbang &amp; Akuntabel
-                                    </div>
-                                    <p class="text-xs text-emerald-800 mt-1.5 leading-relaxed">Seluruh transaksi memiliki nomor bukti kwitansi unik, saldo berjalan terhitung otomatis, dan laporan siap dicetak untuk rapat komite maupun orang tua.</p>
-                                </div>
-                                <div class="mt-4 space-y-2 text-xs text-slate-600">
-                                    <div class="flex justify-between py-1.5 border-b border-slate-100">
-                                        <span>Rasio Serapan Pengeluaran</span>
-                                        <span id="dash-ratio-serapan" class="font-bold text-navy-900">0%</span>
-                                    </div>
-                                    <div class="flex justify-between py-1.5 border-b border-slate-100">
-                                        <span>Total Pagu RAB</span>
-                                        <span id="dash-total-pagu" class="font-bold text-navy-900">Rp 0</span>
-                                    </div>
-                                    <div class="flex justify-between py-1.5">
-                                        <span>Sisa Pagu Anggaran</span>
-                                        <span id="dash-sisa-pagu" class="font-bold text-emerald-700">Rp 0</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <button onclick="switchTab('rab')" class="mt-4 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold text-xs transition">
-                                Lihat Detail Pos Anggaran (RAB)
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 2. BUKU KAS UMUM (BKU) -->
-                <section id="tab-bku" class="hidden space-y-5">
-                    <!-- Filter & Action Toolbar -->
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <div class="relative w-full sm:w-56">
-                                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                                    <input type="text" id="filter-search" oninput="renderBKU()" placeholder="Cari uraian / no bukti / nama..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50">
-                                </div>
-                                <select id="filter-jenis" onchange="renderBKU()" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold-500/50">
-                                    <option value="">Semua Jenis</option>
-                                    <option value="Pemasukan">Pemasukan</option>
-                                    <option value="Pengeluaran">Pengeluaran</option>
-                                </select>
-                                <select id="filter-kategori" onchange="renderBKU()" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold-500/50">
-                                    <option value="">Semua Kategori</option>
-                                </select>
-                                <input type="month" id="filter-bulan" onchange="renderBKU()" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold-500/50">
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <button onclick="resetFilters()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold transition">
-                                    <i class="fa-solid fa-rotate-left"></i> Reset
-                                </button>
-                                <button onclick="exportCSV()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-emerald-700 text-xs font-semibold flex items-center gap-1.5 transition">
-                                    <i class="fa-solid fa-file-csv"></i> CSV
-                                </button>
-                                <button onclick="openTransactionModal()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
-                                    <i class="fa-solid fa-plus"></i> Tambah
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- BKU Table -->
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-sm">
-                                <thead class="bg-navy-900 text-white text-xs uppercase tracking-wider">
-                                    <tr>
-                                        <th class="px-4 py-3.5 whitespace-nowrap">Tanggal</th>
-                                        <th class="px-4 py-3.5 whitespace-nowrap">No. Bukti</th>
-                                        <th class="px-4 py-3.5">Uraian &amp; Penyetor/Penerima</th>
-                                        <th class="px-4 py-3.5">Kategori</th>
-                                        <th class="px-4 py-3.5 text-right whitespace-nowrap">Masuk (Rp)</th>
-                                        <th class="px-4 py-3.5 text-right whitespace-nowrap">Keluar (Rp)</th>
-                                        <th class="px-4 py-3.5 text-right whitespace-nowrap">Saldo Berjalan</th>
-                                        <th class="px-4 py-3.5 text-center whitespace-nowrap">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="tbody-bku" class="divide-y divide-slate-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 3. TRANSPARANSI & POS ANGGARAN (RAB) -->
-                <section id="tab-rab" class="hidden space-y-6">
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <h3 class="font-bold text-navy-900 text-base">Pagu Anggaran (RAB Komite) vs Realisasi</h3>
-                            <p class="text-xs text-slate-500">Pantau persentase serapan anggaran per kategori pengeluaran secara transparan.</p>
-                        </div>
-                        <button onclick="openRabModal()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-bold flex items-center gap-2 transition shrink-0">
-                            <i class="fa-solid fa-sliders"></i> Atur Pagu RAB
-                        </button>
-                    </div>
-
-                    <div id="rab-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-sm">
-                                <thead class="bg-navy-900 text-white text-xs uppercase tracking-wider">
-                                    <tr>
-                                        <th class="px-4 py-3.5">Kategori Anggaran</th>
-                                        <th class="px-4 py-3.5 text-right">Pagu RAB (Rp)</th>
-                                        <th class="px-4 py-3.5 text-right">Realisasi (Rp)</th>
-                                        <th class="px-4 py-3.5 text-right">Sisa Pagu (Rp)</th>
-                                        <th class="px-4 py-3.5 text-center">Serapan (%)</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="tbody-rab" class="divide-y divide-slate-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 4. PUSAT LAPORAN & EKSPOR DATA -->
-                <section id="tab-laporan" class="hidden space-y-6">
-                    <!-- Controls -->
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm no-print">
-                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                            <div>
-                                <h3 class="font-bold text-navy-900 text-base">Laporan Keuangan Resmi &amp; Backup Database</h3>
-                                <p class="text-xs text-slate-500">Siap cetak PDF dengan Kop Surat resmi Komite, ekspor CSV Excel, serta Backup/Restore JSON.</p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button onclick="printSection('report')" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-bold flex items-center gap-2 shadow-sm transition">
-                                    <i class="fa-solid fa-print"></i> Cetak Laporan PDF
-                                </button>
-                                <button onclick="exportCSV()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                                    <i class="fa-solid fa-file-csv"></i> Ekspor CSV
-                                </button>
-                                <button onclick="backupJSON()" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                                    <i class="fa-solid fa-download"></i> Backup JSON
-                                </button>
-                                <label class="cursor-pointer px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-navy-950 text-xs font-semibold flex items-center gap-1.5 transition">
-                                    <i class="fa-solid fa-upload"></i> Restore JSON
-                                    <input type="file" accept=".json" onchange="restoreJSON(event)" class="hidden">
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Official Report Preview -->
-                    <div id="official-report-area" class="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm max-w-4xl mx-auto text-black">
-                        <!-- Kop Surat Resmi -->
-                        <div class="flex items-center justify-between border-b-4 border-double border-black pb-4 mb-6">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center shrink-0 border-2 border-navy-900 rounded-full bg-slate-50">
-                                <i class="fa-solid fa-landmark text-2xl sm:text-3xl text-navy-900"></i>
-                            </div>
-                            <div class="text-center flex-1 px-4">
-                                <p class="text-xs font-bold uppercase tracking-wide leading-tight">KOMITE SEKOLAH</p>
-                                <h2 id="rep-school-name" class="text-lg sm:text-xl font-extrabold uppercase tracking-wider mt-0.5 leading-tight">SMA NEGERI 1 MENDO BARAT</h2>
-                                <p id="rep-school-address" class="text-[11px] sm:text-xs mt-1 text-slate-700">Jl. Pahlawan XII, Petaling Banjar, Kec. Mendo Barat, Kab. Bangka, Kep. Bangka Belitung</p>
-                                <p class="text-[10px] italic text-slate-600">Sistem Informasi Keuangan Digital: ges-sco.com • SMART SCHOOL FINANCE</p>
-                            </div>
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0"></div>
-                        </div>
-
-                        <div class="text-center mb-5">
-                            <h3 class="text-base font-bold uppercase underline tracking-wide">LAPORAN PERTANGGUNGJAWABAN KEUANGAN KOMITE</h3>
-                            <p class="text-xs text-slate-700 mt-1">Tahun Anggaran <span id="rep-ta">2026/2027</span></p>
-                        </div>
-
-                        <!-- Summary Box -->
-                        <div class="grid grid-cols-3 gap-3 mb-5 text-xs">
-                            <div class="border border-black p-2.5 text-center">
-                                <div class="font-semibold uppercase text-[10px]">Total Pemasukan</div>
-                                <div id="rep-total-masuk" class="font-bold text-sm mt-1">Rp 0</div>
-                            </div>
-                            <div class="border border-black p-2.5 text-center">
-                                <div class="font-semibold uppercase text-[10px]">Total Pengeluaran</div>
-                                <div id="rep-total-keluar" class="font-bold text-sm mt-1">Rp 0</div>
-                            </div>
-                            <div class="border border-black p-2.5 text-center bg-slate-50">
-                                <div class="font-semibold uppercase text-[10px]">Saldo Akhir Kas</div>
-                                <div id="rep-saldo-akhir" class="font-bold text-sm mt-1">Rp 0</div>
-                            </div>
-                        </div>
-
-                        <!-- Report Table -->
-                        <div class="overflow-x-auto mb-8">
-                            <table class="w-full text-[11px] border border-black border-collapse">
-                                <thead>
-                                    <tr class="bg-slate-100">
-                                        <th class="border border-black p-1.5 text-center">No</th>
-                                        <th class="border border-black p-1.5 whitespace-nowrap">Tanggal</th>
-                                        <th class="border border-black p-1.5 whitespace-nowrap">No. Bukti</th>
-                                        <th class="border border-black p-1.5">Uraian Transaksi</th>
-                                        <th class="border border-black p-1.5 text-right">Masuk (Rp)</th>
-                                        <th class="border border-black p-1.5 text-right">Keluar (Rp)</th>
-                                        <th class="border border-black p-1.5 text-right">Saldo (Rp)</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="rep-tbody"></tbody>
-                            </table>
-                        </div>
-
-                        <!-- Signature Block -->
-                        <div class="grid grid-cols-3 gap-4 mt-10 text-xs text-center">
-                            <div>
-                                <p>Mengetahui,</p>
-                                <p class="font-semibold">Kepala Sekolah</p>
-                                <div class="h-16"></div>
-                                <p id="rep-kepsek" class="font-bold underline">-</p>
-                            </div>
-                            <div>
-                                <p>Disetujui Oleh,</p>
-                                <p class="font-semibold">Ketua Komite Sekolah</p>
-                                <div class="h-16"></div>
-                                <p id="rep-ketua" class="font-bold underline">-</p>
-                            </div>
-                            <div>
-                                <p>Mendo Barat, <span id="rep-date"></span></p>
-                                <p class="font-semibold">Bendahara Komite</p>
-                                <div class="h-16"></div>
-                                <p id="rep-bendahara" class="font-bold underline">-</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 5. PENGATURAN PROFIL -->
-                <section id="tab-pengaturan" class="hidden space-y-6">
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm max-w-2xl">
-                        <h3 class="font-bold text-navy-900 text-base mb-1">Pengaturan Profil Sekolah &amp; Pejabat Komite</h3>
-                        <p class="text-xs text-slate-500 mb-5">Data ini akan tampil secara otomatis pada Kop Surat, Laporan Keuangan PDF, dan Cetak Kwitansi Digital.</p>
-                        
-                        <form id="settings-form" onsubmit="saveSettings(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Sekolah</label>
-                                <input type="text" id="set-sekolah" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lengkap Sekolah</label>
-                                <textarea id="set-alamat" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50"></textarea>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Tahun Anggaran</label>
-                                    <input type="text" id="set-ta" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kepala Sekolah</label>
-                                    <input type="text" id="set-kepsek" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Ketua Komite</label>
-                                    <input type="text" id="set-ketua" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Bendahara Komite</label>
-                                    <input type="text" id="set-bendahara" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500/50">
-                                </div>
-                            </div>
-                            <div class="pt-4 flex items-center justify-between border-t border-slate-100">
-                                <button type="button" onclick="resetAllDemoData()" class="text-xs font-semibold text-rose-600 hover:underline">
-                                    Reset ke Data Awal Demo
-                                </button>
-                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-sm font-bold shadow-sm transition flex items-center gap-2">
-                                    <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
-
-            </main>
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="btn btn-outline mobile-btn" onclick="toggleSidebar()">☰ Menu</button>
+          <div>
+            <h2 id="headerTitle">Ringkasan & Perkembangan Siswa</h2>
+            <p id="headerSub">Pantau perkembangan akademik, karakter, kehadiran, dan komunikasi sekolah-orang tua</p>
+          </div>
         </div>
-    </div>
 
-    <!-- MODAL: TAMBAH / EDIT TRANSAKSI -->
-    <div id="tx-modal" class="fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
-            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
-                <h3 id="tx-modal-title" class="font-bold text-base flex items-center gap-2">
-                    <i class="fa-solid fa-receipt text-gold-400"></i> Catat Transaksi Kas
-                </h3>
-                <button onclick="closeModal('tx-modal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
-            </div>
-            <form id="tx-form" onsubmit="handleTxSubmit(event)" class="p-6 overflow-y-auto space-y-4">
-                <input type="hidden" id="tx-id">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
-                        <input type="date" id="tx-tanggal" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">No. Bukti / Kwitansi</label>
-                        <input type="text" id="tx-bukti" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono bg-slate-50">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Transaksi</label>
-                        <select id="tx-jenis" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
-                            <option value="Pemasukan">Pemasukan</option>
-                            <option value="Pengeluaran">Pengeluaran</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori / Pos</label>
-                        <select id="tx-kategori" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah Nominal (Rp)</label>
-                    <input type="number" id="tx-jumlah" min="1" required placeholder="Contoh: 1500000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-navy-900">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Penyetor / Penerima</label>
-                    <input type="text" id="tx-pihak" required placeholder="Contoh: Orang Tua Kelas X / Toko Bangunan" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Uraian / Keterangan Lengkap</label>
-                    <textarea id="tx-uraian" rows="2" required placeholder="Keterangan transaksi..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
-                </div>
-                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                    <button type="button" onclick="closeModal('tx-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-sm font-bold flex items-center gap-2">
-                        <i class="fa-solid fa-floppy-disk"></i> Simpan
-                    </button>
-                </div>
-            </form>
+        <div class="controls">
+          <select id="selPeran" onchange="onPeranChange()">
+            <option value="Wali Kelas">Mode: Wali Kelas / Sekolah</option>
+            <option value="Orang Tua">Mode: Orang Tua / Wali Murid</option>
+          </select>
+          <select id="selSiswa" onchange="renderActiveTab()"></select>
+          <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Cetak</button>
         </div>
-    </div>
+      </header>
 
-    <!-- MODAL: ATUR PAGU RAB -->
-    <div id="rab-modal" class="fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden">
-            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
-                <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-sliders text-gold-400"></i> Atur Pagu Anggaran (RAB)</h3>
-                <button onclick="closeModal('rab-modal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      <!-- 1. RINGKASAN & PERKEMBANGAN SISWA -->
+      <section id="tab-ringkasan" class="section active">
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">Grafik Perkembangan Nilai Mata Pelajaran</div>
+                <div class="panel-desc">Capaian nilai siswa terpilih pada semester berjalan</div>
+              </div>
             </div>
-            <form id="rab-form" onsubmit="handleRabSubmit(event)" class="p-6 overflow-y-auto space-y-3">
-                <div id="rab-modal-fields" class="space-y-3"></div>
-                <div class="flex justify-end gap-2 pt-4 border-t border-slate-100">
-                    <button type="button" onclick="closeModal('rab-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-sm font-bold">Simpan RAB</button>
-                </div>
-            </form>
+            <canvas id="chartPerkembangan" height="175"></canvas>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">Profil & Catatan Perkembangan Siswa</div>
+                <div class="panel-desc">Informasi akademik, sikap/karakter, dan bimbingan wali kelas</div>
+              </div>
+            </div>
+            <div id="profilSiswaBox" style="font-size:13.5px;"></div>
+          </div>
         </div>
-    </div>
 
-    <!-- MODAL: CETAK KWITANSI DIGITAL -->
-    <div id="receipt-modal" class="fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
-            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
-                <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-print text-gold-400"></i> Pratinjau Kwitansi Digital</h3>
-                <button onclick="closeModal('receipt-modal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Catatan Perkembangan Akademik & Karakter</div>
+              <div class="panel-desc">Riwayat pemantauan wali kelas & guru mata pelajaran</div>
             </div>
-            <div class="p-6 overflow-y-auto bg-slate-100">
-                <div id="receipt-print-area" class="bg-white border-2 border-navy-900 p-6 rounded-xl text-black shadow-sm">
-                    <div class="flex items-center justify-between border-b-2 border-black pb-3 mb-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-full border-2 border-navy-900 flex items-center justify-center text-navy-900 text-xl">
-                                <i class="fa-solid fa-landmark"></i>
-                            </div>
-                            <div>
-                                <div class="text-xs font-bold uppercase tracking-wider">KOMITE SEKOLAH</div>
-                                <div id="rc-school-name" class="text-base font-extrabold uppercase">SMA NEGERI 1 MENDO BARAT</div>
-                                <div id="rc-school-address" class="text-[10px] text-slate-600">Jl. Pahlawan XII, Petaling Banjar, Kec. Mendo Barat, Kab. Bangka</div>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span id="rc-jenis-badge" class="inline-block px-2.5 py-1 bg-navy-900 text-gold-400 text-[10px] font-bold uppercase tracking-wider rounded">KWITANSI</span>
-                            <div id="rc-nomor" class="text-xs font-mono font-bold mt-1">KWT-2026-001</div>
-                        </div>
-                    </div>
+          </div>
 
-                    <div class="space-y-2.5 text-sm">
-                        <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0" id="rc-pihak-label">Telah Terima Dari</span><span class="mr-2">:</span><span id="rc-pihak" class="font-bold"></span></div>
-                        <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">Uang Sejumlah</span><span class="mr-2">:</span><span id="rc-terbilang" class="italic font-semibold bg-slate-100 px-2 py-0.5 rounded flex-1 border border-slate-200"></span></div>
-                        <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">Untuk Pembayaran</span><span class="mr-2">:</span><span id="rc-uraian"></span></div>
-                        <div class="flex"><span class="w-40 font-semibold text-slate-700 shrink-0">Kategori / Pos</span><span class="mr-2">:</span><span id="rc-kategori"></span></div>
-                    </div>
+          <div class="form-grid" id="formPerkembanganBox">
+            <div class="field">
+              <label>Aspek Perkembangan</label>
+              <select id="pkAspek">
+                <option value="Akademik">Akademik</option>
+                <option value="Karakter & Kedisiplinan">Karakter & Kedisiplinan</option>
+                <option value="Ekstrakurikuler & Prestasi">Ekstrakurikuler & Prestasi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Status Capaian</label>
+              <select id="pkStatus">
+                <option value="Sangat Baik">Sangat Baik</option>
+                <option value="Baik / Stabil">Baik / Stabil</option>
+                <option value="Perlu Pendampingan">Perlu Pendampingan</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: span 2;">
+              <label>Uraian Perkembangan Siswa</label>
+              <input type="text" id="pkCatatan" placeholder="Contoh: Aktif berdiskusi di kelas dan menyelesaikan tugas tepat waktu..." />
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <button class="btn btn-primary btn-sm" onclick="tambahPerkembangan()">➕ Tambah Catatan Perkembangan</button>
+          </div>
 
-                    <div class="mt-6 flex items-end justify-between border-t border-dashed border-slate-400 pt-4">
-                        <div class="border-2 border-navy-900 bg-slate-50 px-5 py-2.5 rounded-lg">
-                            <div class="text-[10px] uppercase font-bold text-slate-500">Jumlah Nominal</div>
-                            <div id="rc-jumlah" class="text-xl font-extrabold text-navy-900">Rp 0</div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-8 text-center text-xs">
-                            <div>
-                                <p id="rc-ttd-pihak-label">Penyetor / Penerima</p>
-                                <div class="h-14"></div>
-                                <p id="rc-ttd-pihak" class="font-bold underline">-</p>
-                            </div>
-                            <div>
-                                <p>Mendo Barat, <span id="rc-tanggal"></span></p>
-                                <p class="font-semibold">Bendahara Komite</p>
-                                <div class="h-14"></div>
-                                <p id="rc-bendahara" class="font-bold underline">-</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="px-6 py-4 bg-white border-t border-slate-200 flex justify-end gap-2">
-                <button onclick="closeModal('receipt-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600">Tutup</button>
-                <button onclick="printSection('receipt')" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-sm font-bold flex items-center gap-2">
-                    <i class="fa-solid fa-print"></i> Cetak Kwitansi
-                </button>
-            </div>
+          <div id="listPerkembangan"></div>
         </div>
-    </div>
+      </section>
 
-    <!-- Container khusus untuk window.print() -->
-    <div id="print-target" class="hidden"></div>
+      <!-- 2. NOTIFIKASI ABSENSI -->
+      <section id="tab-absensi" class="section">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Kirim / Catat Notifikasi Absensi Siswa</div>
+              <div class="panel-desc">Pemberitahuan kehadiran harian (Hadir, Sakit, Izin, Alpha) untuk orang tua / wali murid</div>
+            </div>
+          </div>
 
-    <script>
-        // ============================================================
-        // 1. STATE, CATEGORIES & REALISTIC DUMMY DATA (2026/2027)
-        // ============================================================
-        const STORAGE_KEY = 'smart_school_finance_gessco_v1';
+          <div class="form-grid">
+            <div class="field">
+              <label>Tanggal</label>
+              <input type="date" id="absTgl" />
+            </div>
+            <div class="field">
+              <label>Status Kehadiran</label>
+              <select id="absStatus">
+                <option value="Hadir">Hadir (H)</option>
+                <option value="Sakit">Sakit (S)</option>
+                <option value="Izin">Izin (I)</option>
+                <option value="Alpha">Alpha (A - Tanpa Keterangan)</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: span 2;">
+              <label>Pesan Notifikasi / Keterangan</label>
+              <input type="text" id="absPesan" placeholder="Contoh: Siswa hadir tepat waktu pukul 07.00 WIB / Belum ada kabar sakit atau izin..." />
+            </div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="tambahNotifAbsensi()">🔔 Kirim Notifikasi Absensi</button>
+        </div>
 
-        const CATEGORIES = [
-            'Sumbangan Komite/SPP',
-            'Kegiatan Kesiswaan & Ekskul',
-            'Sarana & Prasarana',
-            'Honorarium',
-            'Operasional Sekolah',
-            'Lain-lain'
-        ];
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Riwayat Notifikasi Absensi Siswa Terpilih</div>
+              <div class="panel-desc">Urutan notifikasi terbaru di paling atas</div>
+            </div>
+          </div>
+          <div id="listNotifAbsensi"></div>
+        </div>
+      </section>
 
-        const defaultState = {
-            settings: {
-                sekolah: 'SMA Negeri 1 Mendo Barat',
-                alamat: 'Jl. Pahlawan XII, Petaling Banjar, Kec. Mendo Barat, Kab. Bangka, Kep. Bangka Belitung',
-                ta: '2026/2027',
-                kepsek: 'Drs. H. Ahmad Fauzi, M.Pd.',
-                ketua: 'H. Zulkarnain, S.E.',
-                bendahara: 'Siti Rahmawati, S.Pd.'
-            },
-            rab: {
-                'Kegiatan Kesiswaan & Ekskul': 35000000,
-                'Sarana & Prasarana': 45000000,
-                'Honorarium': 25000000,
-                'Operasional Sekolah': 20000000,
-                'Lain-lain': 10000000
-            },
-            transactions: [
-                {
-                    id: 'tx-1',
-                    tanggal: '2026-07-15',
-                    noBukti: 'BKM-2026-001',
-                    jenis: 'Pemasukan',
-                    kategori: 'Sumbangan Komite/SPP',
-                    uraian: 'Penerimaan Sumbangan Komite Tahap I (Kelas X, XI, XII)',
-                    jumlah: 48500000,
-                    pihak: 'Wali Murid Kolektif TA 2026/2027'
-                },
-                {
-                    id: 'tx-2',
-                    tanggal: '2026-07-22',
-                    noBukti: 'BKK-2026-001',
-                    jenis: 'Pengeluaran',
-                    kategori: 'Sarana & Prasarana',
-                    uraian: 'Pembelian 4 unit Kipas Angin Dinding & Perbaikan Lampu Ruang Kelas',
-                    jumlah: 4850000,
-                    pihak: 'Toko Elektronik Mendo Jaya'
-                },
-                {
-                    id: 'tx-3',
-                    tanggal: '2026-08-10',
-                    noBukti: 'BKK-2026-002',
-                    jenis: 'Pengeluaran',
-                    kategori: 'Kegiatan Kesiswaan & Ekskul',
-                    uraian: 'Dukungan Kegiatan HUT RI ke-81 & Paskibra Kecamatan',
-                    jumlah: 6500000,
-                    pihak: 'Panitia Kesiswaan & OSIS'
-                },
-                {
-                    id: 'tx-4',
-                    tanggal: '2026-09-05',
-                    noBukti: 'BKM-2026-002',
-                    jenis: 'Pemasukan',
-                    kategori: 'Sumbangan Komite/SPP',
-                    uraian: 'Penerimaan Sumbangan Komite Bulan September 2026',
-                    jumlah: 24000000,
-                    pihak: 'Wali Murid Kolektif'
-                },
-                {
-                    id: 'tx-5',
-                    tanggal: '2026-09-18',
-                    noBukti: 'BKK-2026-003',
-                    jenis: 'Pengeluaran',
-                    kategori: 'Honorarium',
-                    uraian: 'Honorarium Pelatih Ekstrakurikuler Pramuka, Tari & Silat',
-                    jumlah: 5400000,
-                    pihak: 'Tim Pelatih Ekskul'
-                },
-                {
-                    id: 'tx-6',
-                    tanggal: '2026-10-12',
-                    noBukti: 'BKK-2026-004',
-                    jenis: 'Pengeluaran',
-                    kategori: 'Operasional Sekolah',
-                    uraian: 'Konsumsi Rapat Pleno Komite & ATK Administrasi Keuangan',
-                    jumlah: 2750000,
-                    pihak: 'Catering Petaling & Fotokopi Berkah'
-                },
-                {
-                    id: 'tx-7',
-                    tanggal: '2026-11-08',
-                    noBukti: 'BKM-2026-003',
-                    jenis: 'Pemasukan',
-                    kategori: 'Lain-lain',
-                    uraian: 'Donasi Sukarela Alumni untuk Pengembangan Pojok Budaya Lokal',
-                    jumlah: 7500000,
-                    pihak: 'Ikatan Alumni SMAN 1 Mendo Barat'
-                },
-                {
-                    id: 'tx-8',
-                    tanggal: '2026-11-25',
-                    noBukti: 'BKK-2026-005',
-                    jenis: 'Pengeluaran',
-                    kategori: 'Sarana & Prasarana',
-                    uraian: 'Pengadaan Etalase & Dekorasi Pojok Budaya Kain Cual',
-                    jumlah: 8200000,
-                    pihak: 'Pengrajin Lokal Bangka'
-                },
-                {
-                    id: 'tx-9',
-                    tanggal: '2026-12-15',
-                    noBukti: 'BKK-2026-006',
-                    jenis: 'Pengeluaran',
-                    kategori: 'Kegiatan Kesiswaan & Ekskul',
-                    uraian: 'Hadiah & Operasional Class Meeting Semester Ganjil 2026',
-                    jumlah: 3800000,
-                    pihak: 'Pengurus OSIS SMAN 1 MB'
-                }
-            ]
-        };
+      <!-- 3. INFORMASI KEGIATAN SEKOLAH -->
+      <section id="tab-kegiatan" class="section">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Publikasi Informasi Kegiatan Sekolah</div>
+              <div class="panel-desc">Jadwal kegiatan akademik, kesiswaan, peringatan hari besar, atau kunjungan edukatif</div>
+            </div>
+          </div>
 
-        let state = loadState();
-        let monthlyChartInstance = null;
-        let pieChartInstance = null;
+          <div class="form-grid">
+            <div class="field">
+              <label>Nama Kegiatan</label>
+              <input type="text" id="kegNama" placeholder="Contoh: Class Meeting & Gelar Karya Siswa" />
+            </div>
+            <div class="field">
+              <label>Tanggal Pelaksanaan</label>
+              <input type="date" id="kegTgl" />
+            </div>
+            <div class="field">
+              <label>Lokasi / Tempat</label>
+              <input type="text" id="kegLokasi" placeholder="Lapangan / Aula SMA Negeri 1 Mendo Barat" />
+            </div>
+            <div class="field">
+              <label>Kategori</label>
+              <select id="kegKategori">
+                <option value="Kesiswaan">Kesiswaan</option>
+                <option value="Akademik">Akademik</option>
+                <option value="Hari Besar / Budaya">Hari Besar / Budaya</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Detail Kegiatan & Catatan untuk Orang Tua</label>
+            <textarea id="kegDeskripsi" rows="2" placeholder="Informasi perlengkapan, seragam, atau ketentuan bagi siswa..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="tambahKegiatan()">➕ Tambah Informasi Kegiatan</button>
+        </div>
 
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    return { ...defaultState, ...parsed };
-                }
-            } catch (e) {
-                console.error('Error loading localStorage:', e);
-            }
-            return JSON.parse(JSON.stringify(defaultState));
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Daftar Kegiatan Sekolah</div>
+          </div>
+          <div id="listKegiatan"></div>
+        </div>
+      </section>
+
+      <!-- 4. PENGUMUMAN PENTING -->
+      <section id="tab-pengumuman" class="section">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Buat Pengumuman Penting Sekolah</div>
+              <div class="panel-desc">Informasi prioritas seperti jadwal ujian, administrasi, rapat wali murid, atau edaran resmi</div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field" style="grid-column: span 2;">
+              <label>Judul Pengumuman</label>
+              <input type="text" id="pngJudul" placeholder="Contoh: Undangan Pertemuan Orang Tua / Wali Murid & Pembagian Laporan" />
+            </div>
+            <div class="field">
+              <label>Tingkat Prioritas</label>
+              <select id="pngPrioritas">
+                <option value="Penting">Penting</option>
+                <option value="Mendesak">Mendesak</option>
+                <option value="Informasi">Informasi</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Isi Pengumuman</label>
+            <textarea id="pngIsi" rows="3" placeholder="Tuliskan isi pengumuman secara jelas dan resmi..."></textarea>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="tambahPengumuman()">📢 Terbitkan Pengumuman</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Papan Pengumuman Penting</div>
+          </div>
+          <div id="listPengumuman"></div>
+        </div>
+      </section>
+
+      <!-- 5. KOMUNIKASI WALI KELAS DAN ORANG TUA -->
+      <section id="tab-komunikasi" class="section">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Ruang Komunikasi Wali Kelas & Orang Tua</div>
+              <div class="panel-desc">Diskusi langsung terkait perkembangan belajar, kehadiran, maupun kebutuhan bimbingan siswa</div>
+            </div>
+            <span class="badge badge-info" id="badgePercakapan">Siswa Terpilih</span>
+          </div>
+
+          <div class="chat-box" id="chatBox"></div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="chatPengirim" style="width:165px;">
+              <option value="Wali Kelas">Kirim sebagai: Wali Kelas</option>
+              <option value="Orang Tua">Kirim sebagai: Orang Tua</option>
+            </select>
+            <input type="text" id="chatInput" placeholder="Tuliskan pesan kepada wali kelas atau orang tua..." style="flex:1;min-width:220px;" onkeydown="if(event.key==='Enter') kirimPesan()" />
+            <button class="btn btn-primary" onclick="kirimPesan()">➤ Kirim Pesan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. KELOLA DATA & BACKUP -->
+      <section id="tab-kelola" class="section">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Tambah Data Siswa & Orang Tua</div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>NIS</label><input type="text" id="newNis" placeholder="260109" /></div>
+              <div class="field"><label>Nama Siswa</label><input type="text" id="newNama" placeholder="Nama lengkap siswa" /></div>
+              <div class="field"><label>Kelas</label><input type="text" id="newKelas" value="X.1" /></div>
+              <div class="field"><label>Nama Orang Tua / Wali</label><input type="text" id="newOrtu" placeholder="Nama ayah/ibu/wali" /></div>
+              <div class="field"><label>No. HP / WA Orang Tua</label><input type="text" id="newHp" placeholder="0812xxxxxxxx" /></div>
+              <div class="field"><label>Wali Kelas</label><input type="text" id="newWali" value="Heryadi, S.Pd." /></div>
+            </div>
+            <button class="btn btn-gold" onclick="tambahSiswaBaru()">➕ Simpan Siswa Baru</button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Cadangan Data (Backup & Restore)</div>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+              Unduh seluruh data komunikasi, notifikasi absensi, kegiatan, dan pengumuman dalam format JSON atau ekspor ringkasan ke CSV.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="exportCSV()">⬇️ Ekspor Ringkasan CSV</button>
+              <button class="btn btn-outline btn-sm" onclick="backupJSON()">⬇️ Unduh Backup (.json)</button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                ⬆️ Pulihkan Backup (.json)
+                <input type="file" accept=".json" style="display:none;" onchange="restoreJSON(event)" />
+              </label>
+              <button class="btn btn-danger btn-sm" onclick="resetContoh()">↺ Reset Data Awal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "sikom_ortu_sman1mendobarat_v1";
+    let chartPerkembangan = null;
+
+    const DEFAULT_DB = {
+      siswa: [
+        {
+          id: "s1",
+          nis: "260101",
+          nama: "Ahmad Fauzan",
+          kelas: "X.1",
+          ortu: "Bpk. Hendra Wijaya",
+          hp: "081367891101",
+          wali: "Heryadi, S.Pd.",
+          nilaiMapel: {
+            "Informatika": 88,
+            "Sejarah": 86,
+            "Matematika": 82,
+            "Bahasa Indonesia": 85
+          },
+          kehadiranPersen: 96,
+          perkembangan: [
+            { id: "p1", tanggal: "2026-12-10", aspek: "Akademik", status: "Sangat Baik", catatan: "Menunjukkan pemahaman baik pada materi berpikir komputasional dan sejarah lokal." },
+            { id: "p2", tanggal: "2026-12-18", aspek: "Karakter & Kedisiplinan", status: "Baik / Stabil", catatan: "Hadir tepat waktu dan aktif membantu diskusi kelompok." }
+          ],
+          notifAbsensi: [
+            { id: "a1", tanggal: "2026-12-29", status: "Hadir", pesan: "Siswa hadir mengikuti pembelajaran di kelas X.1 tepat waktu." },
+            { id: "a2", tanggal: "2026-12-15", status: "Izin", pesan: "Izin keperluan keluarga dengan surat pemberitahuan orang tua." }
+          ],
+          pesan: [
+            { id: "m1", pengirim: "Wali Kelas", waktu: "2026-12-20 09:15", teks: "Assalamu'alaikum Pak/Bu Hendra, menginformasikan perkembangan Ahmad Fauzan di kelas X.1 sangat baik dan konsisten." },
+            { id: "m2", pengirim: "Orang Tua", waktu: "2026-12-20 10:02", teks: "Wa'alaikumsalam Pak Wali Kelas. Terima kasih banyak atas bimbingannya, di rumah juga kami pantau jam belajarnya." }
+          ]
+        },
+        {
+          id: "s2",
+          nis: "260102",
+          nama: "Alya Putri Maharani",
+          kelas: "X.1",
+          ortu: "Ibu Ratna Sari",
+          hp: "081367891102",
+          wali: "Heryadi, S.Pd.",
+          nilaiMapel: {
+            "Informatika": 91,
+            "Sejarah": 89,
+            "Matematika": 87,
+            "Bahasa Indonesia": 90
+          },
+          kehadiranPersen: 98,
+          perkembangan: [
+            { id: "p3", tanggal: "2026-12-12", aspek: "Ekstrakurikuler & Prestasi", status: "Sangat Baik", catatan: "Berpartisipasi aktif dalam kegiatan literasi dan karya tulis sekolah." }
+          ],
+          notifAbsensi: [
+            { id: "a3", tanggal: "2026-12-29", status: "Hadir", pesan: "Siswa hadir penuh mengikuti seluruh jam pelajaran." }
+          ],
+          pesan: [
+            { id: "m3", pengirim: "Orang Tua", waktu: "2026-12-22 14:20", teks: "Selamat siang Pak, apakah ada persiapan khusus untuk kegiatan semester depan?" },
+            { id: "m4", pengirim: "Wali Kelas", waktu: "2026-12-22 14:45", teks: "Selamat siang Bu Ratna, jadwal dan kisi-kisi kegiatan akan segera kami bagikan melalui pengumuman sekolah." }
+          ]
         }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                showToast('Gagal menyimpan data ke browser!', 'error');
-            }
+      ],
+      kegiatan: [
+        {
+          id: "k1",
+          nama: "Class Meeting & Gelar Karya Siswa SMANBAR",
+          tanggal: "2027-01-12",
+          lokasi: "Lapangan & Aula SMA Negeri 1 Mendo Barat",
+          kategori: "Kesiswaan",
+          deskripsi: "Menampilkan kreativitas siswa, lomba literasi sejarah & informatika, serta penguatan profil pelajar."
+        },
+        {
+          id: "k2",
+          nama: "Pertemuan Orang Tua / Wali Murid & Evaluasi Belajar",
+          tanggal: "2027-01-18",
+          lokasi: "Ruang Kelas Masing-Masing (SMA Negeri 1 Mendo Barat)",
+          kategori: "Akademik",
+          deskripsi: "Silaturahmi dan penyelarasan program pendampingan belajar siswa antara wali kelas dan orang tua."
         }
-
-        // ============================================================
-        // 2. HELPERS: RUPIAH & TERBILANG OTOMATIS (INDONESIA)
-        // ============================================================
-        function formatRp(num) {
-            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+      ],
+      pengumuman: [
+        {
+          id: "u1",
+          judul: "Pemberitahuan Kehadiran & Konfirmasi Ketidakhadiran Siswa",
+          prioritas: "Penting",
+          tanggal: "2026-12-28",
+          isi: "Apabila putra/putri berhalangan hadir karena sakit atau keperluan penting, orang tua/wali diharapkan menginformasikan kepada wali kelas pada pagi hari sebelum KBM dimulai."
+        },
+        {
+          id: "u2",
+          judul: "Persiapan Pembelajaran Semester Genap Tahun Ajaran 2026/2027",
+          prioritas: "Informasi",
+          tanggal: "2026-12-29",
+          isi: "Seluruh siswa diharapkan menyiapkan perlengkapan belajar, buku catatan, dan menjaga kedisiplinan seragam sekolah sesuai tata tertib SMA Negeri 1 Mendo Barat."
         }
+      ]
+    };
 
-        function terbilang(nilai) {
-            nilai = Math.floor(Math.abs(Number(nilai) || 0));
-            const huruf = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas"];
-            let temp = "";
-            if (nilai < 12) {
-                temp = " " + huruf[nilai];
-            } else if (nilai < 20) {
-                temp = terbilang(nilai - 10) + " Belas";
-            } else if (nilai < 100) {
-                temp = terbilang(nilai / 10) + " Puluh" + terbilang(nilai % 10);
-            } else if (nilai < 200) {
-                temp = " Seratus" + terbilang(nilai - 100);
-            } else if (nilai < 1000) {
-                temp = terbilang(nilai / 100) + " Ratus" + terbilang(nilai % 100);
-            } else if (nilai < 2000) {
-                temp = " Seribu" + terbilang(nilai - 1000);
-            } else if (nilai < 1000000) {
-                temp = terbilang(nilai / 1000) + " Ribu" + terbilang(nilai % 1000);
-            } else if (nilai < 1000000000) {
-                temp = terbilang(nilai / 1000000) + " Juta" + terbilang(nilai % 1000000);
-            } else if (nilai < 1000000000000) {
-                temp = terbilang(nilai / 1000000000) + " Miliar" + terbilang(nilai % 1000000000);
-            } else if (nilai < 1000000000000000) {
-                temp = terbilang(nilai / 1000000000000) + " Triliun" + terbilang(nilai % 1000000000000);
-            }
-            return temp.trim();
+    let db = loadDB();
+    let activeTab = "ringkasan";
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DB));
+          return JSON.parse(JSON.stringify(DEFAULT_DB));
         }
+        return JSON.parse(raw);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DB));
+      }
+    }
 
-        function showToast(msg, type = 'success') {
-            const c = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            const cls = type === 'success' ? 'bg-navy-900 text-white border-gold-500' : type === 'error' ? 'bg-rose-600 text-white border-rose-300' : 'bg-amber-500 text-navy-950 border-amber-200';
-            el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl border-l-4 text-sm font-medium transition-all duration-300 ${cls}`;
-            el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-gold-400' : 'fa-circle-info'}"></i><span>${msg}</span>`;
-            c.appendChild(el);
-            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function initControls() {
+      const sel = document.getElementById("selSiswa");
+      const current = sel.value;
+      sel.innerHTML = db.siswa.map(s => `<option value="${s.id}">${s.nama} (${s.kelas} • NIS ${s.nis})</option>`).join("");
+      if (current && db.siswa.some(s => s.id === current)) sel.value = current;
+
+      const today = new Date().toISOString().slice(0, 10);
+      if (!document.getElementById("absTgl").value) document.getElementById("absTgl").value = today;
+      if (!document.getElementById("kegTgl").value) document.getElementById("kegTgl").value = today;
+    }
+
+    function getSiswaAktif() {
+      const id = document.getElementById("selSiswa").value;
+      return db.siswa.find(s => s.id === id) || db.siswa[0];
+    }
+
+    function onPeranChange() {
+      const peran = document.getElementById("selPeran").value;
+      document.getElementById("chatPengirim").value = peran;
+      showToast(`Beralih ke mode ${peran}`);
+    }
+
+    function showTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".section").forEach(sec => sec.classList.toggle("active", sec.id === `tab-${tab}`));
+
+      const mapTitle = {
+        ringkasan: ["Ringkasan & Perkembangan Siswa", "Pantau capaian nilai, kehadiran, dan catatan perkembangan siswa"],
+        absensi: ["Notifikasi Absensi Siswa", "Informasi kehadiran harian siswa untuk orang tua & wali kelas"],
+        kegiatan: ["Informasi Kegiatan Sekolah", "Agenda dan detail kegiatan resmi SMA Negeri 1 Mendo Barat"],
+        pengumuman: ["Pengumuman Penting Sekolah", "Edaran dan informasi utama bagi orang tua / wali murid"],
+        komunikasi: ["Komunikasi Wali Kelas & Orang Tua", "Percakapan langsung wali kelas dan orang tua siswa"],
+        kelola: ["Kelola Data & Cadangan", "Tambah data siswa/orang tua serta backup dan restore data"]
+      };
+
+      const [title, sub] = mapTitle[tab] || ["SiKom-Ortu SMANBAR", "SMA Negeri 1 Mendo Barat"];
+      document.getElementById("headerTitle").textContent = title;
+      document.getElementById("headerSub").textContent = sub;
+      document.getElementById("sidebar").classList.remove("open");
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      initControls();
+      if (activeTab === "ringkasan") renderRingkasan();
+      else if (activeTab === "absensi") renderAbsensi();
+      else if (activeTab === "kegiatan") renderKegiatan();
+      else if (activeTab === "pengumuman") renderPengumuman();
+      else if (activeTab === "komunikasi") renderKomunikasi();
+    }
+
+    function renderRingkasan() {
+      const s = getSiswaAktif();
+      if (!s) return;
+
+      const vals = Object.values(s.nilaiMapel || {});
+      const avgNilai = vals.length ? (vals.reduce((a, b) => a + Number(b), 0) / vals.length).toFixed(1) : "0.0";
+
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Rata-rata Nilai</div>
+          <div class="stat-value">${avgNilai}</div>
+          <div class="stat-sub">Kelas ${s.kelas} • NIS ${s.nis}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Persentase Kehadiran</div>
+          <div class="stat-value">${s.kehadiranPersen}%</div>
+          <div class="stat-sub">${(s.notifAbsensi || []).length} notifikasi absensi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Catatan Perkembangan</div>
+          <div class="stat-value">${(s.perkembangan || []).length}</div>
+          <div class="stat-sub">Pemantauan wali kelas & guru</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pesan Komunikasi</div>
+          <div class="stat-value">${(s.pesan || []).length}</div>
+          <div class="stat-sub">Wali kelas & orang tua</div>
+        </div>
+      `;
+
+      document.getElementById("profilSiswaBox").innerHTML = `
+        <p><strong>Nama Siswa:</strong> ${s.nama}</p>
+        <p style="margin-top:6px;"><strong>Kelas / NIS:</strong> ${s.kelas} / ${s.nis}</p>
+        <p style="margin-top:6px;"><strong>Wali Kelas:</strong> ${s.wali}</p>
+        <p style="margin-top:6px;"><strong>Orang Tua / Wali:</strong> ${s.ortu} (${s.hp})</p>
+        <hr style="margin:12px 0;border:none;border-top:1px solid var(--border);" />
+        <p style="font-size:12.5px;color:var(--muted);">
+          Orang tua dapat memantau perkembangan belajar, menerima notifikasi absensi, membaca pengumuman, dan berdiskusi langsung dengan wali kelas melalui tab menu di sebelah kiri.
+        </p>
+      `;
+
+      const labels = Object.keys(s.nilaiMapel || {});
+      const data = Object.values(s.nilaiMapel || {});
+      if (chartPerkembangan) chartPerkembangan.destroy();
+      chartPerkembangan = new Chart(document.getElementById("chartPerkembangan"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Nilai Mata Pelajaran",
+            data,
+            backgroundColor: "#0f172a",
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: { y: { min: 0, max: 100 } }
         }
+      });
 
-        function getSortedTransactionsWithBalance() {
-            const sorted = [...state.transactions].sort((a, b) => {
-                if (a.tanggal !== b.tanggal) return a.tanggal.localeCompare(b.tanggal);
-                return (a.noBukti || '').localeCompare(b.noBukti || '');
-            });
-            let running = 0;
-            return sorted.map(tx => {
-                const amt = Number(tx.jumlah || 0);
-                running += tx.jenis === 'Pemasukan' ? amt : -amt;
-                return { ...tx, runningBalance: running };
-            });
+      document.getElementById("listPerkembangan").innerHTML = (s.perkembangan || []).map(p => {
+        const bClass = p.status === "Sangat Baik" ? "badge-ok" : (p.status === "Perlu Pendampingan" ? "badge-warn" : "badge-info");
+        return `
+          <div class="feed-card">
+            <div class="feed-top">
+              <span class="badge ${bClass}">${p.status}</span>
+              <span class="badge badge-info">${p.aspek}</span>
+              <span style="font-size:12px;color:var(--muted);">${p.tanggal}</span>
+            </div>
+            <div class="feed-body">${p.catatan}</div>
+          </div>
+        `;
+      }).join("") || `<p style="color:var(--muted);font-size:13px;">Belum ada catatan perkembangan.</p>`;
+    }
+
+    function tambahPerkembangan() {
+      const s = getSiswaAktif();
+      const catatan = document.getElementById("pkCatatan").value.trim();
+      if (!catatan) return alert("Isi uraian perkembangan siswa terlebih dahulu.");
+      s.perkembangan.unshift({
+        id: "p_" + Date.now(),
+        tanggal: new Date().toISOString().slice(0, 10),
+        aspek: document.getElementById("pkAspek").value,
+        status: document.getElementById("pkStatus").value,
+        catatan
+      });
+      document.getElementById("pkCatatan").value = "";
+      saveDB();
+      renderRingkasan();
+      showToast("Catatan perkembangan siswa ditambahkan.");
+    }
+
+    // ABSENSI
+    function renderAbsensi() {
+      const s = getSiswaAktif();
+      document.getElementById("listNotifAbsensi").innerHTML = (s.notifAbsensi || []).map(n => {
+        let cls = "badge-ok";
+        if (n.status === "Sakit" || n.status === "Izin") cls = "badge-warn";
+        if (n.status === "Alpha") cls = "badge-bad";
+        return `
+          <div class="feed-card">
+            <div class="feed-top">
+              <span class="badge ${cls}">${n.status}</span>
+              <strong>${n.tanggal}</strong>
+              <span style="font-size:12px;color:var(--muted);">Siswa: ${s.nama} (${s.kelas})</span>
+            </div>
+            <div class="feed-body">${n.pesan}</div>
+          </div>
+        `;
+      }).join("") || `<p style="color:var(--muted);font-size:13px;">Belum ada notifikasi absensi.</p>`;
+    }
+
+    function tambahNotifAbsensi() {
+      const s = getSiswaAktif();
+      const tgl = document.getElementById("absTgl").value;
+      const status = document.getElementById("absStatus").value;
+      const pesan = document.getElementById("absPesan").value.trim() || `Status kehadiran ${s.nama} pada ${tgl}: ${status}.`;
+      s.notifAbsensi.unshift({ id: "a_" + Date.now(), tanggal: tgl, status, pesan });
+      if (status === "Alpha") s.kehadiranPersen = Math.max(50, s.kehadiranPersen - 2);
+      document.getElementById("absPesan").value = "";
+      saveDB();
+      renderAbsensi();
+      showToast(`Notifikasi absensi (${status}) terkirim untuk ${s.nama}.`);
+    }
+
+    // KEGIATAN
+    function renderKegiatan() {
+      document.getElementById("listKegiatan").innerHTML = db.kegiatan.map(k => `
+        <div class="feed-card">
+          <div class="feed-top">
+            <span class="badge badge-info">${k.kategori}</span>
+            <strong>📅 ${k.tanggal}</strong>
+            <span style="font-size:12.5px;color:var(--muted);">📍 ${k.lokasi}</span>
+          </div>
+          <div class="feed-title">${k.nama}</div>
+          <div class="feed-body">${k.deskripsi}</div>
+        </div>
+      `).join("") || `<p style="color:var(--muted);font-size:13px;">Belum ada informasi kegiatan.</p>`;
+    }
+
+    function tambahKegiatan() {
+      const nama = document.getElementById("kegNama").value.trim();
+      if (!nama) return alert("Masukkan nama kegiatan terlebih dahulu.");
+      db.kegiatan.unshift({
+        id: "k_" + Date.now(),
+        nama,
+        tanggal: document.getElementById("kegTgl").value,
+        lokasi: document.getElementById("kegLokasi").value.trim() || "SMA Negeri 1 Mendo Barat",
+        kategori: document.getElementById("kegKategori").value,
+        deskripsi: document.getElementById("kegDeskripsi").value.trim() || "-"
+      });
+      document.getElementById("kegNama").value = "";
+      document.getElementById("kegLokasi").value = "";
+      document.getElementById("kegDeskripsi").value = "";
+      saveDB();
+      renderKegiatan();
+      showToast("Informasi kegiatan sekolah ditambahkan.");
+    }
+
+    // PENGUMUMAN
+    function renderPengumuman() {
+      document.getElementById("listPengumuman").innerHTML = db.pengumuman.map(u => {
+        const cls = u.prioritas === "Mendesak" ? "badge-bad" : (u.prioritas === "Penting" ? "badge-warn" : "badge-info");
+        return `
+          <div class="feed-card">
+            <div class="feed-top">
+              <span class="badge ${cls}">${u.prioritas}</span>
+              <span style="font-size:12px;color:var(--muted);">Diterbitkan: ${u.tanggal}</span>
+            </div>
+            <div class="feed-title">${u.judul}</div>
+            <div class="feed-body">${u.isi}</div>
+          </div>
+        `;
+      }).join("") || `<p style="color:var(--muted);font-size:13px;">Belum ada pengumuman penting.</p>`;
+    }
+
+    function tambahPengumuman() {
+      const judul = document.getElementById("pngJudul").value.trim();
+      const isi = document.getElementById("pngIsi").value.trim();
+      if (!judul || !isi) return alert("Lengkapi judul dan isi pengumuman.");
+      db.pengumuman.unshift({
+        id: "u_" + Date.now(),
+        judul,
+        prioritas: document.getElementById("pngPrioritas").value,
+        tanggal: new Date().toISOString().slice(0, 10),
+        isi
+      });
+      document.getElementById("pngJudul").value = "";
+      document.getElementById("pngIsi").value = "";
+      saveDB();
+      renderPengumuman();
+      showToast("Pengumuman penting diterbitkan.");
+    }
+
+    // KOMUNIKASI WALI KELAS & ORANG TUA
+    function renderKomunikasi() {
+      const s = getSiswaAktif();
+      document.getElementById("badgePercakapan").textContent = `${s.nama} • Wali: ${s.wali} • Ortu: ${s.ortu}`;
+      const box = document.getElementById("chatBox");
+      box.innerHTML = (s.pesan || []).map(m => {
+        const side = m.pengirim === "Orang Tua" ? "ortu" : "wali";
+        const label = m.pengirim === "Orang Tua" ? `${s.ortu} (Orang Tua)` : `${s.wali} (Wali Kelas)`;
+        return `
+          <div class="msg ${side}">
+            <div class="msg-meta">${label} • ${m.waktu}</div>
+            <div>${m.teks}</div>
+          </div>
+        `;
+      }).join("") || `<p style="color:var(--muted);font-size:13px;">Belum ada pesan. Mulai percakapan di bawah ini.</p>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function kirimPesan() {
+      const s = getSiswaAktif();
+      const input = document.getElementById("chatInput");
+      const teks = input.value.trim();
+      if (!teks) return;
+      const pengirim = document.getElementById("chatPengirim").value;
+      const now = new Date();
+      const waktu = `${now.toISOString().slice(0, 10)} ${now.toTimeString().slice(0, 5)}`;
+      s.pesan.push({ id: "m_" + Date.now(), pengirim, waktu, teks });
+      input.value = "";
+      saveDB();
+      renderKomunikasi();
+      showToast("Pesan terkirim.");
+    }
+
+    // KELOLA & BACKUP
+    function tambahSiswaBaru() {
+      const nis = document.getElementById("newNis").value.trim();
+      const nama = document.getElementById("newNama").value.trim();
+      if (!nis || !nama) return alert("Lengkapi NIS dan Nama Siswa.");
+      const baru = {
+        id: "s_" + Date.now(),
+        nis,
+        nama,
+        kelas: document.getElementById("newKelas").value.trim() || "X.1",
+        ortu: document.getElementById("newOrtu").value.trim() || "Orang Tua / Wali",
+        hp: document.getElementById("newHp").value.trim() || "-",
+        wali: document.getElementById("newWali").value.trim() || "Heryadi, S.Pd.",
+        nilaiMapel: { "Informatika": 84, "Sejarah": 84, "Matematika": 82, "Bahasa Indonesia": 85 },
+        kehadiranPersen: 100,
+        perkembangan: [],
+        notifAbsensi: [],
+        pesan: []
+      };
+      db.siswa.push(baru);
+      document.getElementById("newNis").value = "";
+      document.getElementById("newNama").value = "";
+      document.getElementById("newOrtu").value = "";
+      document.getElementById("newHp").value = "";
+      saveDB();
+      initControls();
+      document.getElementById("selSiswa").value = baru.id;
+      showToast(`Data siswa "${nama}" berhasil ditambahkan.`);
+    }
+
+    function exportCSV() {
+      const rows = [["NIS", "Nama Siswa", "Kelas", "Orang Tua", "No HP", "Wali Kelas", "Persen Hadir", "Jumlah Catatan", "Jumlah Pesan"]];
+      db.siswa.forEach(s => {
+        rows.push([s.nis, s.nama, s.kelas, s.ortu, s.hp, s.wali, s.kehadiranPersen + "%", (s.perkembangan || []).length, (s.pesan || []).length]);
+      });
+      const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `SiKom_Ortu_SMANBAR_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Ringkasan CSV berhasil diunduh.");
+    }
+
+    function backupJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Backup_SiKom_Ortu_SMANBAR_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON berhasil diunduh.");
+    }
+
+    function restoreJSON(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.siswa || !parsed.kegiatan || !parsed.pengumuman) throw new Error("Format tidak valid");
+          db = parsed;
+          saveDB();
+          initControls();
+          renderActiveTab();
+          showToast("Data berhasil dipulihkan.");
+        } catch (err) {
+          alert("File backup tidak sesuai.");
         }
+      };
+      reader.readAsText(file);
+    }
 
-        function generateNextBukti(jenis) {
-            const prefix = jenis === 'Pemasukan' ? 'BKM' : 'BKK';
-            const year = new Date().getFullYear();
-            const count = state.transactions.filter(t => t.jenis === jenis).length + 1;
-            return `${prefix}-${year}-${String(count).padStart(3, '0')}`;
-        }
+    function resetContoh() {
+      if (!confirm("Kembalikan data ke contoh awal SMA Negeri 1 Mendo Barat?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      db = loadDB();
+      initControls();
+      renderActiveTab();
+      showToast("Data direset ke contoh awal.");
+    }
 
-        // ============================================================
-        // 3. NAVIGATION & UI
-        // ============================================================
-        const tabMeta = {
-            dashboard: { title: 'Dashboard Eksekutif', sub: 'Ringkasan arus kas, saldo komite, dan transparansi anggaran real-time' },
-            bku: { title: 'Buku Kas Umum (BKU)', sub: 'Pencatatan kronologis pemasukan & pengeluaran dengan saldo berjalan otomatis' },
-            rab: { title: 'Transparansi & Pos Anggaran (RAB)', sub: 'Perbandingan pagu anggaran komite terhadap realisasi pengeluaran' },
-            laporan: { title: 'Pusat Laporan & Ekspor Data', sub: 'Cetak laporan resmi PDF, ekspor CSV Excel, dan backup/restore JSON' },
-            pengaturan: { title: 'Pengaturan Profil Sekolah', sub: 'Kelola identitas sekolah, tahun anggaran, dan pejabat penandatangan' }
-        };
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => showTab(btn.dataset.tab));
+    });
 
-        function switchTab(tabId) {
-            document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
-            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-
-            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-            document.getElementById(`nav-${tabId}`).classList.add('active');
-
-            document.getElementById('page-title').textContent = tabMeta[tabId].title;
-            document.getElementById('page-subtitle').textContent = tabMeta[tabId].sub;
-
-            if (window.innerWidth < 1024) {
-                const sb = document.getElementById('sidebar');
-                if (!sb.classList.contains('-translate-x-full')) toggleSidebar();
-            }
-
-            if (tabId === 'dashboard') renderDashboard();
-            if (tabId === 'bku') renderBKU();
-            if (tabId === 'rab') renderRAB();
-            if (tabId === 'laporan') renderReport();
-            if (tabId === 'pengaturan') loadSettingsForm();
-        }
-
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('-translate-x-full');
-            document.getElementById('sidebar-backdrop').classList.toggle('hidden');
-        }
-
-        function applySchoolIdentity() {
-            document.getElementById('hero-school-name').textContent = `Komite ${state.settings.sekolah}`;
-            document.getElementById('header-ta-badge').textContent = `TA ${state.settings.ta}`;
-            document.getElementById('sidebar-school-address').textContent = state.settings.alamat;
-        }
-
-        // ============================================================
-        // 4. DASHBOARD & CHARTS
-        // ============================================================
-        function renderDashboard() {
-            applySchoolIdentity();
-            const withBal = getSortedTransactionsWithBalance();
-            const totalMasuk = withBal.filter(t => t.jenis === 'Pemasukan').reduce((s, t) => s + Number(t.jumlah), 0);
-            const totalKeluar = withBal.filter(t => t.jenis === 'Pengeluaran').reduce((s, t) => s + Number(t.jumlah), 0);
-            const saldo = totalMasuk - totalKeluar;
-
-            document.getElementById('stat-pemasukan').textContent = formatRp(totalMasuk);
-            document.getElementById('stat-pengeluaran').textContent = formatRp(totalKeluar);
-            document.getElementById('stat-saldo').textContent = formatRp(saldo);
-            document.getElementById('stat-total-tx').textContent = withBal.length;
-
-            const totalPagu = Object.values(state.rab).reduce((a, b) => a + Number(b || 0), 0);
-            const sisaPagu = totalPagu - totalKeluar;
-            const ratio = totalPagu > 0 ? Math.round((totalKeluar / totalPagu) * 100) : 0;
-
-            document.getElementById('dash-ratio-serapan').textContent = `${ratio}%`;
-            document.getElementById('dash-total-pagu').textContent = formatRp(totalPagu);
-            document.getElementById('dash-sisa-pagu').textContent = formatRp(sisaPagu);
-
-            // Recent 5 transactions
-            const recent = [...withBal].reverse().slice(0, 5);
-            document.getElementById('dash-recent-tx').innerHTML = recent.map(t => `
-                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-gold-500/40 transition">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${t.jenis === 'Pemasukan' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
-                            <i class="fa-solid ${t.jenis === 'Pemasukan' ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-sm font-semibold text-navy-900 truncate">${t.uraian}</p>
-                            <p class="text-[11px] text-slate-500">${t.tanggal} • ${t.noBukti} • ${t.kategori}</p>
-                        </div>
-                    </div>
-                    <div class="text-right shrink-0">
-                        <div class="text-sm font-bold ${t.jenis === 'Pemasukan' ? 'text-emerald-700' : 'text-rose-600'}">
-                            ${t.jenis === 'Pemasukan' ? '+' : '-'}${formatRp(t.jumlah)}
-                        </div>
-                    </div>
-                </div>
-            `).join('') || '<p class="text-xs text-slate-400">Belum ada transaksi tercatat.</p>';
-
-            renderCharts(withBal);
-        }
-
-        function renderCharts(transactions) {
-            // Group by Month (YYYY-MM)
-            const monthlyMap = {};
-            transactions.forEach(t => {
-                const m = t.tanggal.slice(0, 7);
-                if (!monthlyMap[m]) monthlyMap[m] = { masuk: 0, keluar: 0 };
-                if (t.jenis === 'Pemasukan') monthlyMap[m].masuk += Number(t.jumlah);
-                else monthlyMap[m].keluar += Number(t.jumlah);
-            });
-            const months = Object.keys(monthlyMap).sort();
-            const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-            const labels = months.map(m => {
-                const [y, mm] = m.split('-');
-                return `${monthNames[Number(mm) - 1]} ${y}`;
-            });
-
-            const ctxM = document.getElementById('monthlyChart');
-            if (monthlyChartInstance) monthlyChartInstance.destroy();
-            monthlyChartInstance = new Chart(ctxM, {
-                type: 'bar',
-                data: {
-                    labels: labels.length ? labels : ['Belum Ada Data'],
-                    datasets: [
-                        { label: 'Pemasukan', data: months.map(m => monthlyMap[m].masuk), backgroundColor: '#0f172a', borderRadius: 6 },
-                        { label: 'Pengeluaran', data: months.map(m => monthlyMap[m].keluar), backgroundColor: '#d4af37', borderRadius: 6 }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'top', labels: { usePointStyle: true, font: { family: 'Plus Jakarta Sans', size: 12 } } } },
-                    scales: {
-                        y: { beginAtZero: true, ticks: { callback: v => 'Rp ' + (v / 1000000).toFixed(1) + 'jt' }, grid: { color: '#f1f5f9' } },
-                        x: { grid: { display: false } }
-                    }
-                }
-            });
-
-            // Expense Composition Pie Chart
-            const catMap = {};
-            transactions.filter(t => t.jenis === 'Pengeluaran').forEach(t => {
-                catMap[t.kategori] = (catMap[t.kategori] || 0) + Number(t.jumlah);
-            });
-            const pieLabels = Object.keys(catMap);
-            const pieValues = Object.values(catMap);
-
-            const ctxP = document.getElementById('expensePieChart');
-            if (pieChartInstance) pieChartInstance.destroy();
-            pieChartInstance = new Chart(ctxP, {
-                type: 'doughnut',
-                data: {
-                    labels: pieLabels.length ? pieLabels : ['Belum Ada Pengeluaran'],
-                    datasets: [{
-                        data: pieValues.length ? pieValues : [1],
-                        backgroundColor: ['#0f172a', '#d4af37', '#1e293b', '#eab308', '#64748b', '#94a3b8'],
-                        borderWidth: 2,
-                        borderColor: '#fff'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '60%',
-                    plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, font: { family: 'Plus Jakarta Sans', size: 11 } } } }
-                }
-            });
-        }
-
-        // ============================================================
-        // 5. BUKU KAS UMUM (BKU) & CRUD
-        // ============================================================
-        function populateCategoryDropdowns() {
-            const filterCat = document.getElementById('filter-kategori');
-            filterCat.innerHTML = '<option value="">Semua Kategori</option>' + CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
-            const txCat = document.getElementById('tx-kategori');
-            txCat.innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
-        }
-
-        function renderBKU() {
-            const q = (document.getElementById('filter-search').value || '').toLowerCase();
-            const fJenis = document.getElementById('filter-jenis').value;
-            const fKat = document.getElementById('filter-kategori').value;
-            const fBulan = document.getElementById('filter-bulan').value;
-
-            const withBal = getSortedTransactionsWithBalance();
-            const filtered = withBal.filter(t => {
-                const matchQ = t.uraian.toLowerCase().includes(q) || t.noBukti.toLowerCase().includes(q) || t.pihak.toLowerCase().includes(q);
-                const matchJ = !fJenis || t.jenis === fJenis;
-                const matchK = !fKat || t.kategori === fKat;
-                const matchB = !fBulan || t.tanggal.startsWith(fBulan);
-                return matchQ && matchJ && matchK && matchB;
-            });
-
-            const tbody = document.getElementById('tbody-bku');
-            tbody.innerHTML = filtered.map(t => `
-                <tr class="hover:bg-slate-50/90 transition">
-                    <td class="px-4 py-3 whitespace-nowrap text-slate-600">${t.tanggal}</td>
-                    <td class="px-4 py-3 whitespace-nowrap font-mono text-xs font-bold text-navy-900">${t.noBukti}</td>
-                    <td class="px-4 py-3">
-                        <div class="font-semibold text-navy-900">${t.uraian}</div>
-                        <div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-regular fa-user mr-1"></i>${t.pihak}</div>
-                    </td>
-                    <td class="px-4 py-3 text-xs text-slate-600">${t.kategori}</td>
-                    <td class="px-4 py-3 text-right font-semibold text-emerald-700 whitespace-nowrap">${t.jenis === 'Pemasukan' ? formatRp(t.jumlah) : '-'}</td>
-                    <td class="px-4 py-3 text-right font-semibold text-rose-600 whitespace-nowrap">${t.jenis === 'Pengeluaran' ? formatRp(t.jumlah) : '-'}</td>
-                    <td class="px-4 py-3 text-right font-bold text-navy-900 whitespace-nowrap">${formatRp(t.runningBalance)}</td>
-                    <td class="px-4 py-3 text-center whitespace-nowrap">
-                        <button onclick="openReceipt('${t.id}')" class="p-1.5 rounded-lg text-gold-600 hover:bg-amber-50 transition" title="Cetak Kwitansi"><i class="fa-solid fa-print"></i></button>
-                        <button onclick="openTransactionModal('${t.id}')" class="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50 transition" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                        <button onclick="deleteTx('${t.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-            `).join('') || `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">Tidak ada transaksi ditemukan.</td></tr>`;
-        }
-
-        function resetFilters() {
-            document.getElementById('filter-search').value = '';
-            document.getElementById('filter-jenis').value = '';
-            document.getElementById('filter-kategori').value = '';
-            document.getElementById('filter-bulan').value = '';
-            renderBKU();
-        }
-
-        function openTransactionModal(editId = null) {
-            const modal = document.getElementById('tx-modal');
-            const title = document.getElementById('tx-modal-title');
-            const tx = editId ? state.transactions.find(t => t.id === editId) : null;
-
-            document.getElementById('tx-id').value = editId || '';
-            document.getElementById('tx-tanggal').value = tx ? tx.tanggal : new Date().toISOString().split('T')[0];
-            document.getElementById('tx-jenis').value = tx ? tx.jenis : 'Pemasukan';
-            document.getElementById('tx-bukti').value = tx ? tx.noBukti : generateNextBukti('Pemasukan');
-            document.getElementById('tx-kategori').value = tx ? tx.kategori : CATEGORIES[0];
-            document.getElementById('tx-jumlah').value = tx ? tx.jumlah : '';
-            document.getElementById('tx-pihak').value = tx ? tx.pihak : '';
-            document.getElementById('tx-uraian').value = tx ? tx.uraian : '';
-
-            document.getElementById('tx-jenis').onchange = function() {
-                if (!editId) document.getElementById('tx-bukti').value = generateNextBukti(this.value);
-            };
-
-            title.innerHTML = `<i class="fa-solid fa-receipt text-gold-400"></i> ${tx ? 'Edit Transaksi' : 'Catat Transaksi Kas'}`;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal(id) {
-            const m = document.getElementById(id);
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function handleTxSubmit(e) {
-            e.preventDefault();
-            const id = document.getElementById('tx-id').value;
-            const obj = {
-                id: id || `tx-${Date.now()}`,
-                tanggal: document.getElementById('tx-tanggal').value,
-                noBukti: document.getElementById('tx-bukti').value.trim(),
-                jenis: document.getElementById('tx-jenis').value,
-                kategori: document.getElementById('tx-kategori').value,
-                jumlah: Number(document.getElementById('tx-jumlah').value),
-                pihak: document.getElementById('tx-pihak').value.trim(),
-                uraian: document.getElementById('tx-uraian').value.trim()
-            };
-
-            if (id) {
-                const idx = state.transactions.findIndex(t => t.id === id);
-                if (idx !== -1) state.transactions[idx] = obj;
-                showToast('Transaksi berhasil diperbarui!');
-            } else {
-                state.transactions.push(obj);
-                showToast('Transaksi baru berhasil dicatat!');
-            }
-
-            saveState();
-            closeModal('tx-modal');
-            renderDashboard();
-            renderBKU();
-            renderRAB();
-        }
-
-        function deleteTx(id) {
-            if (!window.confirm('Yakin ingin menghapus transaksi ini dari Buku Kas Umum?')) return;
-            state.transactions = state.transactions.filter(t => t.id !== id);
-            saveState();
-            showToast('Transaksi telah dihapus.', 'info');
-            renderDashboard();
-            renderBKU();
-            renderRAB();
-        }
-
-        // ============================================================
-        // 6. POS ANGGARAN (RAB KOMITE)
-        // ============================================================
-        function renderRAB() {
-            const expByCat = {};
-            state.transactions.filter(t => t.jenis === 'Pengeluaran').forEach(t => {
-                expByCat[t.kategori] = (expByCat[t.kategori] || 0) + Number(t.jumlah);
-            });
-
-            const rabCats = Object.keys(state.rab);
-            const grid = document.getElementById('rab-cards-grid');
-            const tbody = document.getElementById('tbody-rab');
-
-            grid.innerHTML = rabCats.map(cat => {
-                const pagu = Number(state.rab[cat] || 0);
-                const real = Number(expByCat[cat] || 0);
-                const sisa = pagu - real;
-                const pct = pagu > 0 ? Math.min(100, Math.round((real / pagu) * 100)) : 0;
-                const barColor = pct >= 90 ? 'bg-rose-500' : pct >= 60 ? 'bg-amber-500' : 'bg-emerald-500';
-                return `
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-                        <div class="flex items-start justify-between gap-2 mb-3">
-                            <h4 class="font-bold text-navy-900 text-sm">${cat}</h4>
-                            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-navy-900">${pct}%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-3">
-                            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width:${pct}%"></div>
-                        </div>
-                        <div class="flex justify-between text-xs text-slate-600">
-                            <span>Realisasi: <strong class="text-navy-900">${formatRp(real)}</strong></span>
-                            <span>Pagu: <strong>${formatRp(pagu)}</strong></span>
-                        </div>
-                        <div class="text-[11px] text-slate-400 mt-1">Sisa Anggaran: <span class="${sisa < 0 ? 'text-rose-600 font-bold' : 'text-emerald-700 font-semibold'}">${formatRp(sisa)}</span></div>
-                    </div>`;
-            }).join('');
-
-            tbody.innerHTML = rabCats.map(cat => {
-                const pagu = Number(state.rab[cat] || 0);
-                const real = Number(expByCat[cat] || 0);
-                const sisa = pagu - real;
-                const pct = pagu > 0 ? Math.round((real / pagu) * 100) : 0;
-                return `
-                    <tr class="hover:bg-slate-50">
-                        <td class="px-4 py-3 font-semibold text-navy-900">${cat}</td>
-                        <td class="px-4 py-3 text-right">${formatRp(pagu)}</td>
-                        <td class="px-4 py-3 text-right font-semibold text-rose-600">${formatRp(real)}</td>
-                        <td class="px-4 py-3 text-right font-semibold ${sisa < 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatRp(sisa)}</td>
-                        <td class="px-4 py-3 text-center font-bold">${pct}%</td>
-                    </tr>`;
-            }).join('');
-        }
-
-        function openRabModal() {
-            const fields = document.getElementById('rab-modal-fields');
-            fields.innerHTML = Object.keys(state.rab).map(cat => `
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">${cat}</label>
-                    <input type="number" name="${cat}" value="${state.rab[cat]}" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold">
-                </div>
-            `).join('');
-            const m = document.getElementById('rab-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function handleRabSubmit(e) {
-            e.preventDefault();
-            const fd = new FormData(e.target);
-            for (const [k, v] of fd.entries()) {
-                state.rab[k] = Number(v || 0);
-            }
-            saveState();
-            closeModal('rab-modal');
-            renderRAB();
-            renderDashboard();
-            showToast('Pagu Anggaran (RAB) berhasil diperbarui!');
-        }
-
-        // ============================================================
-        // 7. CETAK KWITANSI DIGITAL & LAPORAN RESMI
-        // ============================================================
-        function openReceipt(id) {
-            const tx = state.transactions.find(t => t.id === id);
-            if (!tx) return;
-
-            document.getElementById('rc-school-name').textContent = state.settings.sekolah.toUpperCase();
-            document.getElementById('rc-school-address').textContent = state.settings.alamat;
-            document.getElementById('rc-jenis-badge').textContent = tx.jenis === 'Pemasukan' ? 'KWITANSI PENERIMAAN' : 'BUKTI PENGELUARAN';
-            document.getElementById('rc-nomor').textContent = tx.noBukti;
-            document.getElementById('rc-pihak-label').textContent = tx.jenis === 'Pemasukan' ? 'Telah Terima Dari' : 'Dibayarkan Kepada';
-            document.getElementById('rc-pihak').textContent = tx.pihak;
-            document.getElementById('rc-terbilang').textContent = `${terbilang(tx.jumlah)} Rupiah`;
-            document.getElementById('rc-uraian').textContent = tx.uraian;
-            document.getElementById('rc-kategori').textContent = tx.kategori;
-            document.getElementById('rc-jumlah').textContent = formatRp(tx.jumlah);
-            document.getElementById('rc-tanggal').textContent = new Date(tx.tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-            document.getElementById('rc-ttd-pihak-label').textContent = tx.jenis === 'Pemasukan' ? 'Penyetor' : 'Penerima';
-            document.getElementById('rc-ttd-pihak').textContent = tx.pihak;
-            document.getElementById('rc-bendahara').textContent = state.settings.bendahara;
-
-            const m = document.getElementById('receipt-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function renderReport() {
-            const withBal = getSortedTransactionsWithBalance();
-            const totalMasuk = withBal.filter(t => t.jenis === 'Pemasukan').reduce((s, t) => s + Number(t.jumlah), 0);
-            const totalKeluar = withBal.filter(t => t.jenis === 'Pengeluaran').reduce((s, t) => s + Number(t.jumlah), 0);
-
-            document.getElementById('rep-school-name').textContent = state.settings.sekolah.toUpperCase();
-            document.getElementById('rep-school-address').textContent = state.settings.alamat;
-            document.getElementById('rep-ta').textContent = state.settings.ta;
-            document.getElementById('rep-total-masuk').textContent = formatRp(totalMasuk);
-            document.getElementById('rep-total-keluar').textContent = formatRp(totalKeluar);
-            document.getElementById('rep-saldo-akhir').textContent = formatRp(totalMasuk - totalKeluar);
-
-            document.getElementById('rep-kepsek').textContent = state.settings.kepsek;
-            document.getElementById('rep-ketua').textContent = state.settings.ketua;
-            document.getElementById('rep-bendahara').textContent = state.settings.bendahara;
-            document.getElementById('rep-date').textContent = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-
-            document.getElementById('rep-tbody').innerHTML = withBal.map((t, i) => `
-                <tr>
-                    <td class="border border-black p-1.5 text-center">${i + 1}</td>
-                    <td class="border border-black p-1.5 whitespace-nowrap">${t.tanggal}</td>
-                    <td class="border border-black p-1.5 whitespace-nowrap font-mono">${t.noBukti}</td>
-                    <td class="border border-black p-1.5">${t.uraian}</td>
-                    <td class="border border-black p-1.5 text-right whitespace-nowrap">${t.jenis === 'Pemasukan' ? formatRp(t.jumlah) : '-'}</td>
-                    <td class="border border-black p-1.5 text-right whitespace-nowrap">${t.jenis === 'Pengeluaran' ? formatRp(t.jumlah) : '-'}</td>
-                    <td class="border border-black p-1.5 text-right whitespace-nowrap font-semibold">${formatRp(t.runningBalance)}</td>
-                </tr>
-            `).join('');
-        }
-
-        function printSection(type) {
-            const target = document.getElementById('print-target');
-            const source = type === 'receipt'
-                ? document.getElementById('receipt-print-area').outerHTML
-                : document.getElementById('official-report-area').innerHTML;
-
-            target.innerHTML = source;
-            target.classList.remove('hidden');
-            window.print();
-            setTimeout(() => { target.classList.add('hidden'); target.innerHTML = ''; }, 500);
-        }
-
-        // ============================================================
-        // 8. EXPORT CSV, BACKUP/RESTORE JSON & SETTINGS
-        // ============================================================
-        function exportCSV() {
-            const withBal = getSortedTransactionsWithBalance();
-            const headers = ['Tanggal', 'No Bukti', 'Jenis', 'Kategori', 'Uraian', 'Penyetor/Penerima', 'Masuk', 'Keluar', 'Saldo Berjalan'];
-            const rows = withBal.map(t => [
-                t.tanggal,
-                t.noBukti,
-                t.jenis,
-                t.kategori,
-                `"${String(t.uraian).replace(/"/g, '""')}"`,
-                `"${String(t.pihak).replace(/"/g, '""')}"`,
-                t.jenis === 'Pemasukan' ? t.jumlah : 0,
-                t.jenis === 'Pengeluaran' ? t.jumlah : 0,
-                t.runningBalance
-            ].join(','));
-
-            const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `BKU_Komite_SMAN1MB_${new Date().toISOString().split('T')[0]}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('File CSV berhasil diunduh!');
-        }
-
-        function backupJSON() {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `backup_smart_school_finance_${new Date().toISOString().split('T')[0]}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Backup JSON berhasil disimpan!');
-        }
-
-        function restoreJSON(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (parsed.transactions && parsed.settings && parsed.rab) {
-                        state = parsed;
-                        saveState();
-                        renderDashboard();
-                        renderBKU();
-                        renderRAB();
-                        renderReport();
-                        showToast('Database berhasil dipulihkan!');
-                    } else {
-                        showToast('Struktur file JSON tidak valid.', 'error');
-                    }
-                } catch (err) {
-                    showToast('Gagal membaca file JSON.', 'error');
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        function loadSettingsForm() {
-            document.getElementById('set-sekolah').value = state.settings.sekolah;
-            document.getElementById('set-alamat').value = state.settings.alamat;
-            document.getElementById('set-ta').value = state.settings.ta;
-            document.getElementById('set-kepsek').value = state.settings.kepsek;
-            document.getElementById('set-ketua').value = state.settings.ketua;
-            document.getElementById('set-bendahara').value = state.settings.bendahara;
-        }
-
-        function saveSettings(e) {
-            e.preventDefault();
-            state.settings = {
-                sekolah: document.getElementById('set-sekolah').value.trim(),
-                alamat: document.getElementById('set-alamat').value.trim(),
-                ta: document.getElementById('set-ta').value.trim(),
-                kepsek: document.getElementById('set-kepsek').value.trim(),
-                ketua: document.getElementById('set-ketua').value.trim(),
-                bendahara: document.getElementById('set-bendahara').value.trim()
-            };
-            saveState();
-            applySchoolIdentity();
-            showToast('Pengaturan profil sekolah berhasil disimpan!');
-        }
-
-        function resetAllDemoData() {
-            if (!window.confirm('Yakin ingin mereset seluruh data ke data awal demo?')) return;
-            state = JSON.parse(JSON.stringify(defaultState));
-            saveState();
-            renderDashboard();
-            renderBKU();
-            renderRAB();
-            renderReport();
-            loadSettingsForm();
-            showToast('Data dikembalikan ke pengaturan awal.', 'info');
-        }
-
-        // ============================================================
-        // 9. INITIALIZATION
-        // ============================================================
-        window.addEventListener('DOMContentLoaded', () => {
-            populateCategoryDropdowns();
-            renderDashboard();
-        });
-    </script>
+    initControls();
+    renderRingkasan();
+  </script>
 </body>
 </html>
